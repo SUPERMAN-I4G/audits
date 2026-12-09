@@ -13,7 +13,7 @@
 
 | Date    | Protocol | Findings                                   |
 | ------- | -------- | --------------------------------------------- |
-| 12.2026 | WEWE | [Report]() |
+| 12.2026 | WEWE | [Report](https://github.com/SUPERMAN-I4G/security-code-reviews/blob/97034ed0aac253273a3cf1ca50ade43c89cdb7a0/reports/2026-12-09-wewe-token-launchpad-security-review.pdf) |
 | 08.2025 | Human Resources | [Report](https://gist.github.com/SUPERMAN-I4G/05bf7e35e96896f9b027d3cdc4b78dc6) |
 | 08.2024 |  TempleGold | [Report](https://gist.github.com/SUPERMAN-I4G/496f225bbb1f7641594701985b4e5bff) |
 
