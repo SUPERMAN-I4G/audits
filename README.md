@@ -9,6 +9,14 @@
 - Ranked among the [first four participants](https://x.com/SUPERMAN_I4G/status/1992024613405016533?s=20) to solve the [OpenZeppelin Ethernaut challenges](https://x.com/OpenZeppelin/status/1991209250757177617?s=20) ([UniqueNFT](https://ethernaut.openzeppelin.com/level/38), [Forger](https://ethernaut.openzeppelin.com/level/39), and [NotOptimisticPortal](https://ethernaut.openzeppelin.com/level/40)) at the DeFi Security Summit in Buenos Aires.
 - Placed 11th with Team Early Bird at the [Wonderland CTF](https://x.com/Wonderland/status/1991320334159794400?s=20) during Devcon in Buenos Aires.
 
+## Private & Invitational Audits
+
+| Date    | Protocol | Findings                                   |
+| ------- | -------- | --------------------------------------------- |
+| 12.2026 | WEWE | [Report]() |
+| 08.2025 | Human Resources | [Report](https://gist.github.com/SUPERMAN-I4G/05bf7e35e96896f9b027d3cdc4b78dc6) |
+| 08.2024 |  TempleGold | [Report](https://gist.github.com/SUPERMAN-I4G/496f225bbb1f7641594701985b4e5bff) |
+
 ## Audit Competitions
 
 | Date    | Findings | Platform | Protocol | Source |
@@ -26,13 +34,6 @@
 | 07.2024 | 1M 1L      | CodeHawks     | TempleGold | [Source](https://codehawks.cyfrin.io/c/2024-07-templegold/results?lt=contest&page=1&sc=reward&sj=reward&t=leaderboard) |
 | 04.2024 | 1H 1M      | Sherlock     | Zivoe | [Source](https://audits.sherlock.xyz/contests/280) |
 | 07.2023 | 1M      | CodeHawks     | BeedleFi | [Source](https://codehawks.cyfrin.io/c/2023-07-beedle/results?lt=contest&page=1&sc=reward&sj=reward&t=leaderboard) |
-
-## Private & Invitational Audits
-
-| Date    | Findings | Protocol                                      |
-| ------- | -------- | --------------------------------------------- |
-| 08.2024 | [1H, 1M, 2L](https://gist.github.com/SUPERMAN-I4G/496f225bbb1f7641594701985b4e5bff)   | TempleGold |
-| 08.2025 | [1M, 2L](https://gist.github.com/SUPERMAN-I4G/05bf7e35e96896f9b027d3cdc4b78dc6)   | Human Resources |
 
 ## Reach Out
 
