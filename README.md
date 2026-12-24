@@ -3,7 +3,7 @@
   <img src="assets/header-light.svg" width="100%" alt="GEEK, Security Engineer. Chart of 41 findings by engagement, 2023 to 2026: 7 High, 23 Medium, 11 Low or Informational.">
 </picture>
 
-**I find the flaws that put protocols and their users' funds at risk, and work with teams to fix them before launch.**
+**I find the flaws that put protocols and their users' funds at risk, and work with teams to fix them.**
 
 [Cantina Resident](https://cantina.xyz/u/SUPERMAN-I4G) with 41 findings across private audits and competitions, including a [7th of 35](https://cantina.xyz/competitions/18f1e37b-9ac2-4ba9-b32e-50344500c1a7/leaderboard) finish in Silo Finance's $250K competition.
 
