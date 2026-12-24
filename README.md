@@ -1,74 +1,63 @@
-# GEEK | Smart Contract Security Researcher
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="100%" alt="GEEK, Security Engineer. Chart of 41 findings by engagement, 2023 to 2026: 7 High, 23 Medium, 11 Low or Informational.">
+</picture>
 
-**Muhammad Abdulmalik** · Solidity / EVM and Solana / Anchor · [Cantina Resident Security Researcher](https://cantina.xyz/u/SUPERMAN-I4G)
+I audit Solidity protocols and Solana programs. [Cantina Resident](https://cantina.xyz/u/SUPERMAN-I4G). 41 findings across private audits and competitions, and [7th of 35](https://cantina.xyz/competitions/18f1e37b-9ac2-4ba9-b32e-50344500c1a7/leaderboard) in Silo Finance's $250K competition.
 
-I review smart contracts before attackers do, and I check the fixes before you ship.
+<a href="https://t.me/SUPERMAN_I4G"><img src="assets/telegram.svg" height="34" alt="Telegram"></a>
+<a href="https://x.com/SUPERMAN_I4G"><img src="assets/x.svg" height="34" alt="X"></a>
+<a href="https://cantina.xyz/u/SUPERMAN-I4G"><img src="assets/cantina.svg" height="34" alt="Cantina"></a>
+<a href="https://www.linkedin.com/in/muhammad-jusso/"><img src="assets/linkedin.svg" height="34" alt="LinkedIn"></a>
 
-- **7th of 35** in the $250,000 [Silo Finance competition](https://cantina.xyz/competitions/18f1e37b-9ac2-4ba9-b32e-50344500c1a7/leaderboard) on Cantina, earning $11,455
-- **13 findings in WEWE's Solana launchpad**, all addressed by the team and re-verified across two fix reviews ([report](reports/2026-12-09-wewe-token-launchpad-security-review.pdf))
-- **5 High and 15 Medium** severity findings across 15 audit competitions
+## Audits
 
-### Need a review?
+| Date | Project | Stack | Findings | Report |
+| :-- | :-- | :-- | :-- | :-- |
+| 12.2026 | **WEWE Token Launchpad** | Solana, Anchor | 1H 6M 5L 1I | [Read](reports/2026-12-09-wewe-token-launchpad-security-review.pdf) |
+| 08.2025 | **Africoin** | Solidity | 1M 2L | [Read](reports/2025-08-africoin-security-review.md) |
+| 08.2024 | **TempleGold** (CodeHawks mitigation review) | Solidity | 1H 1M 2L | [Read](reports/2024-08-templegold-mitigation-review.md) |
 
-**[Get a quote on Cantina](https://cantina.xyz/u/SUPERMAN-I4G)** · [Message me on X](https://x.com/SUPERMAN_I4G) · [LinkedIn](https://www.linkedin.com/in/muhammad-abdulmalik-b424611a8/)
+<sub>H High, M Medium, L Low, I Informational. The WEWE and Africoin reports include a review of the fixes.</sub>
 
-To get started, send the repository, the commit to review, and your target launch date.
+## Notable findings
 
-## Security Reviews
+<img src="assets/high.svg" height="20" alt="High"> **Trading fees locked in every pool** (WEWE, [H-01](reports/2026-12-09-wewe-token-launchpad-security-review.pdf))<br>
+Fee claims relied on token accounts that could never be created. After a pool's first swap, neither the treasury nor the token maker could collect.
 
-| Date | Project | Type | Stack | Findings | Fixes reviewed | Report |
-| --- | --- | --- | --- | --- | --- | --- |
-| 12.2026 | **WEWE Token Launchpad** | Private | Solana / Anchor, ~2,449 nSLOC | 1 High, 6 Medium, 5 Low, 1 Info | Yes: 12 fixed, 1 mitigated | [PDF](reports/2026-12-09-wewe-token-launchpad-security-review.pdf) |
-| 08.2025 | **Africoin** | Private | Solidity, ERC20 | 1 Medium, 2 Low | Yes: 3 fixed | [Report](reports/2025-08-africoin-security-review.md) |
-| 08.2024 | **TempleGold** (TempleDAO) | CodeHawks mitigation review | Solidity | 1 High, 1 Medium, 2 Low | n/a | [Report](reports/2024-08-templegold-mitigation-review.md) |
+<img src="assets/high.svg" height="20" alt="High"> **Anyone could burn bidders' unclaimed tokens** (TempleGold, [H-01](reports/2024-08-templegold-mitigation-review.md))<br>
+The burn function assumed TempleGold was always the bid token. When it was the token on sale, one call destroyed what winning bidders were owed.
 
-## Selected Findings
+<img src="assets/medium.svg" height="20" alt="Medium"> **One balance, rewarded many times** (WEWE, [M-06](reports/2026-12-09-wewe-token-launchpad-security-review.pdf))<br>
+Holder balances were checked one wallet at a time. Moving the same tokens between checks earned the full reward for each wallet.
 
-**Every fee payout reverts, locking all pool revenue** · High · WEWE, Solana<br>
-Fee payouts went through temporary token accounts at addresses that could never be created on-chain. After the first swap, every fee claim would fail, leaving treasury and maker revenue unclaimable without a program upgrade. The existing test passed only because no swap happened before the claim. [H-01 in the report](reports/2026-12-09-wewe-token-launchpad-security-review.pdf)
+## Competitions
 
-**The same tokens earn rewards for several wallets** · Medium · WEWE, Solana<br>
-Holder balances were read one wallet at a time. Cooperating backers could pass one share between wallets and collect the full reward for each. The team moved to a single-slot snapshot committed as a Merkle root. [M-06 in the report](reports/2026-12-09-wewe-token-launchpad-security-review.pdf)
+| Date | Protocol | Platform | Findings | Result |
+| :-- | :-- | :-- | :-- | :-- |
+| 03.2026 | Current Finance | Sherlock | 2M | [Leaderboard](https://audits.sherlock.xyz/contests/1256) |
+| 07.2025 | Succinct | Cantina | 1M | [Leaderboard](https://cantina.xyz/competitions/bd882748-077e-4e55-853f-f8df70109dbb/leaderboard) |
+| 04.2025 | taikai-contracts-v4 | Cantina | 1H | [Invite-only competition](https://cantina.xyz/competitions/74fb60b8-879f-43b1-9f48-c788df0590da/leaderboard) |
+| 03.2025 | Symmio | Sherlock | 1M | [Leaderboard](https://audits.sherlock.xyz/contests/838) |
+| 01.2025 | **Silo Finance** | Cantina | 1M (solo) | [**7th of 35**](https://cantina.xyz/competitions/18f1e37b-9ac2-4ba9-b32e-50344500c1a7/leaderboard) |
+| 01.2025 | Infrared Finance | Cantina | 1H | [Leaderboard](https://cantina.xyz/competitions/ac5f64e6-3bf2-4269-bbb0-4bcd70425a1d/leaderboard) |
+| 01.2025 | Pump Science (team GEEKS) | Code4rena | 1M | [Tied 9th](https://code4rena.com/audits/2025-01-pump-science) |
+| 01.2025 | Chainlink Payment Abstraction | Code4rena | 1M | [Tied 3rd](https://code4rena.com/audits/2024-12-chainlink-payment-abstraction) |
+| 12.2024 | InterPol | Cantina | 1M | [Tied 10th](https://cantina.xyz/competitions/55023131-27df-44e4-af46-bec298d0fa8e/leaderboard) |
+| 11.2024 | Concrete | Code4rena | 2M | [Leaderboard](https://code4rena.com/audits/2024-11-concrete) |
+| 11.2024 | vVv Launchpad | Sherlock | 1H | [Tied 1st](https://audits.sherlock.xyz/contests/647) |
+| 09.2024 | Royco Protocol | Cantina | 1H 2M | [Leaderboard](https://cantina.xyz/competitions/fadb5a8f-e39c-4a6b-89f6-a03858bb8602/leaderboard) |
+| 07.2024 | TempleGold | CodeHawks | 1M 1L | [Leaderboard](https://codehawks.cyfrin.io/c/2024-07-templegold/results?lt=contest&page=1&sc=reward&sj=reward&t=leaderboard) |
+| 04.2024 | Zivoe | Sherlock | 1H 1M | [Leaderboard](https://audits.sherlock.xyz/contests/280) |
+| 07.2023 | BeedleFi | CodeHawks | 1M | [Leaderboard](https://codehawks.cyfrin.io/c/2023-07-beedle/results?lt=contest&page=1&sc=reward&sj=reward&t=leaderboard) |
 
-**Anyone can burn tokens owed to auction bidders** · High · TempleGold, Solidity<br>
-`burnAndNotify` never checked whether TempleGold was the token being bid or the token being sold. In the second case, any caller could burn bidders' unclaimed tokens and block their claims. Includes a Foundry proof of concept. [H-01 in the report](reports/2024-08-templegold-mitigation-review.md#H-01)
-
-## How I Work
-
-1. **Scope:** agree on the commit, the files and the trust assumptions.
-2. **Review:** manual analysis of the full scope, supported by tooling. Every candidate issue is validated against the source.
-3. **Report:** each finding explains the root cause, the consequences and a specific fix.
-4. **Fix review:** every fix is checked in code, including for regressions. On WEWE, the first pass caught four follow-up issues, and all four were resolved in the second.
-
-## Audit Competitions
-
-Placements come from the linked leaderboards. **=** means tied.
-
-| Date | Protocol | Platform | Findings | Placement |
-| --- | --- | --- | --- | --- |
-| 03.2026 | Current Finance | Sherlock | 2M | [28th](https://audits.sherlock.xyz/contests/1256) |
-| 07.2025 | Succinct | Cantina | 1M | [=17th](https://cantina.xyz/competitions/bd882748-077e-4e55-853f-f8df70109dbb/leaderboard) |
-| 04.2025 | Invite-only competition | Cantina | 1H | [=18th](https://cantina.xyz/competitions/74fb60b8-879f-43b1-9f48-c788df0590da/leaderboard) |
-| 03.2025 | Symmio | Sherlock | 1M | [18th](https://audits.sherlock.xyz/contests/838) |
-| 01.2025 | **Silo Finance** | Cantina | 1M (solo) | [**7th**](https://cantina.xyz/competitions/18f1e37b-9ac2-4ba9-b32e-50344500c1a7/leaderboard) |
-| 01.2025 | Infrared Finance | Cantina | 1H | [=25th](https://cantina.xyz/competitions/ac5f64e6-3bf2-4269-bbb0-4bcd70425a1d/leaderboard) |
-| 01.2025 | Pump Science (with team GEEKS) | Code4rena | 1M | [=9th](https://code4rena.com/audits/2025-01-pump-science) |
-| 01.2025 | Chainlink Payment Abstraction | Code4rena | 1M | [=3rd](https://code4rena.com/audits/2024-12-chainlink-payment-abstraction) |
-| 12.2024 | InterPol | Cantina | 1M | [=10th](https://cantina.xyz/competitions/55023131-27df-44e4-af46-bec298d0fa8e/leaderboard) |
-| 11.2024 | Concrete | Code4rena | 2M | [=80th](https://code4rena.com/audits/2024-11-concrete) |
-| 11.2024 | vVv Launchpad | Sherlock | 1H | [=1st](https://audits.sherlock.xyz/contests/647) |
-| 09.2024 | Royco Protocol | Cantina | 1H 2M | [=50th](https://cantina.xyz/competitions/fadb5a8f-e39c-4a6b-89f6-a03858bb8602/leaderboard) |
-| 07.2024 | TempleGold | CodeHawks | 1M 1L | [Results](https://codehawks.cyfrin.io/c/2024-07-templegold/results?lt=contest&page=1&sc=reward&sj=reward&t=leaderboard) |
-| 04.2024 | Zivoe | Sherlock | 1H 1M | [27th](https://audits.sherlock.xyz/contests/280) |
-| 07.2023 | BeedleFi | CodeHawks | 1M | [Results](https://codehawks.cyfrin.io/c/2023-07-beedle/results?lt=contest&page=1&sc=reward&sj=reward&t=leaderboard) |
-
-Also placed 7th in Reserve Core on [Code4rena](https://code4rena.com/@SUPERMAN_I4G).
+Also 7th in Reserve Core on [Code4rena](https://code4rena.com/@SUPERMAN_I4G).
 
 ## CTFs
 
-- **[OpenZeppelin Ethernaut](https://x.com/OpenZeppelin/status/1991209250757177617?s=20)**, DeFi Security Summit, Buenos Aires: among the [first four participants](https://x.com/SUPERMAN_I4G/status/1992024613405016533?s=20) to solve [UniqueNFT](https://ethernaut.openzeppelin.com/level/38), [Forger](https://ethernaut.openzeppelin.com/level/39) and [NotOptimisticPortal](https://ethernaut.openzeppelin.com/level/40)
-- **[Wonderland CTF](https://x.com/Wonderland/status/1991320334159794400?s=20)**, Devcon, Buenos Aires: 11th with Team Early Bird
+- **OpenZeppelin Ethernaut**, DeFi Security Summit: [one of the first four](https://x.com/SUPERMAN_I4G/status/1992024613405016533?s=20) to solve the [new levels](https://x.com/OpenZeppelin/status/1991209250757177617?s=20) [UniqueNFT](https://ethernaut.openzeppelin.com/level/38), [Forger](https://ethernaut.openzeppelin.com/level/39) and [NotOptimisticPortal](https://ethernaut.openzeppelin.com/level/40)
+- **Wonderland CTF**, Devcon: [11th](https://x.com/Wonderland/status/1991320334159794400?s=20) with Team Early Bird
 
-## Profiles
+## Contact
 
-[Cantina](https://cantina.xyz/u/SUPERMAN-I4G) · [Code4rena](https://code4rena.com/@SUPERMAN_I4G) · [Sherlock](https://audits.sherlock.xyz/watson/SUPERMAN_I4G) · [X](https://x.com/SUPERMAN_I4G) · [LinkedIn](https://www.linkedin.com/in/muhammad-abdulmalik-b424611a8/)
+Need an audit? Message [@SUPERMAN_I4G on Telegram](https://t.me/SUPERMAN_I4G) with your repo and timeline.
