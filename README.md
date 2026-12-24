@@ -3,7 +3,9 @@
   <img src="assets/header-light.svg" width="100%" alt="GEEK, Security Engineer. Chart of 41 findings by engagement, 2023 to 2026: 7 High, 23 Medium, 11 Low or Informational.">
 </picture>
 
-I audit Solidity protocols and Solana programs. [Cantina Resident](https://cantina.xyz/u/SUPERMAN-I4G). 41 findings across private audits and competitions, and [7th of 35](https://cantina.xyz/competitions/18f1e37b-9ac2-4ba9-b32e-50344500c1a7/leaderboard) in Silo Finance's $250K competition.
+**I find the flaws that put protocols and their users' funds at risk, and work with teams to fix them before launch.**
+
+[Cantina Resident](https://cantina.xyz/u/SUPERMAN-I4G) with 41 findings across private audits and competitions, including a [7th of 35](https://cantina.xyz/competitions/18f1e37b-9ac2-4ba9-b32e-50344500c1a7/leaderboard) finish in Silo Finance's $250K competition.
 
 <a href="https://t.me/SUPERMAN_I4G"><img src="assets/telegram.svg" height="34" alt="Telegram"></a>
 <a href="https://x.com/SUPERMAN_I4G"><img src="assets/x.svg" height="34" alt="X"></a>
@@ -18,18 +20,18 @@ I audit Solidity protocols and Solana programs. [Cantina Resident](https://canti
 | 08.2025 | **Africoin** | Solidity | 1M 2L | [Read](reports/2025-08-africoin-security-review.md) |
 | 08.2024 | **TempleGold** (CodeHawks mitigation review) | Solidity | 1H 1M 2L | [Read](reports/2024-08-templegold-mitigation-review.md) |
 
-<sub>H High, M Medium, L Low, I Informational. The WEWE and Africoin reports include a review of the fixes.</sub>
+<sub>H High, M Medium, L Low, I Informational.</sub>
 
 ## Notable findings
+
+<img src="assets/medium.svg" height="20" alt="Medium"> **Anyone could lock reward distributions** (Silo Finance, [3.2.10](https://cdn.cantina.xyz/reports/cantina_competition_silo.pdf#page=30), solo finding)<br>
+Claiming from a reward program that didn't exist yet made the contract treat it as already created. The next payout skipped setup, so users couldn't claim it and the owner couldn't register the program to fix it.
 
 <img src="assets/high.svg" height="20" alt="High"> **Trading fees locked in every pool** (WEWE, [H-01](reports/2026-12-09-wewe-token-launchpad-security-review.pdf))<br>
 Fee claims relied on token accounts that could never be created. After a pool's first swap, neither the treasury nor the token maker could collect.
 
 <img src="assets/high.svg" height="20" alt="High"> **Anyone could burn bidders' unclaimed tokens** (TempleGold, [H-01](reports/2024-08-templegold-mitigation-review.md))<br>
 The burn function assumed TempleGold was always the bid token. When it was the token on sale, one call destroyed what winning bidders were owed.
-
-<img src="assets/medium.svg" height="20" alt="Medium"> **One balance, rewarded many times** (WEWE, [M-06](reports/2026-12-09-wewe-token-launchpad-security-review.pdf))<br>
-Holder balances were checked one wallet at a time. Moving the same tokens between checks earned the full reward for each wallet.
 
 ## Competitions
 
@@ -39,7 +41,7 @@ Holder balances were checked one wallet at a time. Moving the same tokens betwee
 | 07.2025 | Succinct | Cantina | 1M | [Leaderboard](https://cantina.xyz/competitions/bd882748-077e-4e55-853f-f8df70109dbb/leaderboard) |
 | 04.2025 | taikai-contracts-v4 | Cantina | 1H | [Invite-only competition](https://cantina.xyz/competitions/74fb60b8-879f-43b1-9f48-c788df0590da/leaderboard) |
 | 03.2025 | Symmio | Sherlock | 1M | [Leaderboard](https://audits.sherlock.xyz/contests/838) |
-| 01.2025 | **Silo Finance** | Cantina | 1M (solo) | [**7th of 35**](https://cantina.xyz/competitions/18f1e37b-9ac2-4ba9-b32e-50344500c1a7/leaderboard) |
+| 01.2025 | **Silo Finance** | Cantina | [1M (solo)](https://cdn.cantina.xyz/reports/cantina_competition_silo.pdf#page=30) | [**7th of 35**](https://cantina.xyz/competitions/18f1e37b-9ac2-4ba9-b32e-50344500c1a7/leaderboard) |
 | 01.2025 | Infrared Finance | Cantina | 1H | [Leaderboard](https://cantina.xyz/competitions/ac5f64e6-3bf2-4269-bbb0-4bcd70425a1d/leaderboard) |
 | 01.2025 | Pump Science (team GEEKS) | Code4rena | 1M | [Tied 9th](https://code4rena.com/audits/2025-01-pump-science) |
 | 01.2025 | Chainlink Payment Abstraction | Code4rena | 1M | [Tied 3rd](https://code4rena.com/audits/2024-12-chainlink-payment-abstraction) |
